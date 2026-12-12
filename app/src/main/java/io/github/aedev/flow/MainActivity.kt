@@ -214,6 +214,9 @@ class MainActivity : ComponentActivity() {
         }
 
         incomingIntents.handleWhenUnlocked(intent, isRestoringState = incomingIntents.isRestoring(savedInstanceState))
+        if (intent?.getBooleanExtra(EXTRA_KARAOKE_MODE, false) == true) {
+            io.github.aedev.flow.karaoke.KaraokeSession.activate(this)
+        }
 
         // Read now, alongside the rest of startup, so the theme is usually known by the first composition.
         val storedTheme = MutableStateFlow<ThemeSettings?>(null)
@@ -278,6 +281,9 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         incomingIntents.handleWhenUnlocked(intent, isRestoringState = false)
+        if (intent.getBooleanExtra(EXTRA_KARAOKE_MODE, false)) {
+            io.github.aedev.flow.karaoke.KaraokeSession.activate(this)
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -613,5 +619,6 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_BENCHMARK_BYPASS_ONBOARDING = "io.github.aedev.flow.extra.BENCHMARK_BYPASS_ONBOARDING"
+        const val EXTRA_KARAOKE_MODE = "io.github.aedev.flowkaraoke.extra.KARAOKE_MODE"
     }
 }

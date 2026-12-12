@@ -5,6 +5,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PermMedia
 import androidx.compose.material.icons.filled.Search
@@ -13,6 +14,7 @@ import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.PermMedia
 import androidx.compose.material.icons.outlined.Search
@@ -55,6 +57,7 @@ enum class FlowTab(
     Explore(6, "categories", R.string.nav_explore),
     Downloads(7, DOWNLOADS_TAB_ROUTE, R.string.nav_downloads),
     LocalMedia(8, LOCAL_MEDIA_TAB_ROUTE, R.string.nav_local_media),
+    Karaoke(9, "karaoke", R.string.karaoke_rail_label),
     ;
 
     companion object {
@@ -74,16 +77,18 @@ fun FlowTab.icon(selected: Boolean): ImageVector =
         FlowTab.Explore -> if (selected) Icons.Filled.Explore else Icons.Outlined.Explore
         FlowTab.Downloads -> if (selected) Icons.Filled.Download else Icons.Outlined.Download
         FlowTab.LocalMedia -> if (selected) Icons.Filled.PermMedia else Icons.Outlined.PermMedia
+        FlowTab.Karaoke -> if (selected) Icons.Filled.Mic else Icons.Outlined.Mic
     }
 
 data class NavigationVisibility(
     val home: Boolean = true,
-    val shorts: Boolean = true,
-    val music: Boolean = true,
+    val shorts: Boolean = false,
+    val music: Boolean = false,
     val search: Boolean = false,
     val categories: Boolean = false,
     val downloads: Boolean = false,
     val localMedia: Boolean = false,
+    val karaoke: Boolean = true,
 )
 
 /**
@@ -105,6 +110,7 @@ fun visibleFlowTabs(
             if (visibility.categories) add(FlowTab.Explore)
             if (visibility.downloads) add(FlowTab.Downloads)
             if (visibility.localMedia) add(FlowTab.LocalMedia)
+            if (visibility.karaoke) add(FlowTab.Karaoke)
         }
     return (order + DEFAULT_NAV_TAB_ORDER)
         .distinct()

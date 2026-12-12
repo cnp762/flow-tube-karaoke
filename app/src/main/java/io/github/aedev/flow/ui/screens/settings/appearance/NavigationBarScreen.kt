@@ -8,6 +8,7 @@ import androidx.compose.material.icons.outlined.CallToAction
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.PermMedia
 import androidx.compose.material.icons.outlined.PictureInPictureAlt
@@ -121,6 +122,7 @@ internal fun NavigationBarScreen(
                 icon = Icons.Outlined.Slideshow,
             )
             switch(NavigationBarIndex.music, visibility.music, viewModel::setMusicTab, icon = Icons.Outlined.MusicNote)
+            switch(NavigationBarIndex.karaoke, visibility.karaoke, viewModel::setKaraokeTab, icon = Icons.Outlined.Mic)
             switch(NavigationBarIndex.search, visibility.search, viewModel::setSearchTab, icon = Icons.Outlined.Search)
             if (visibility.search) {
                 switch(NavigationBarIndex.hideTopSearch, hideTopSearch, viewModel::setHideTopSearchWithTab, icon = Icons.Outlined.SearchOff)

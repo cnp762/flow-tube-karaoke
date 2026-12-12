@@ -39,7 +39,7 @@ class FlowTabTest {
         val tabs =
             visibleFlowTabs(
                 order = listOf(4, 3, 2, 1, 0),
-                visibility = NavigationVisibility(),
+                visibility = NavigationVisibility(shorts = true, music = true, karaoke = false),
             )
 
         assertEquals(
@@ -53,15 +53,14 @@ class FlowTabTest {
         val tabs =
             visibleFlowTabs(
                 order = listOf(3, 0),
-                visibility = NavigationVisibility(search = true, categories = true),
+                visibility = NavigationVisibility(search = true, categories = true, karaoke = true),
             )
 
         assertEquals(
             listOf(
                 FlowTab.Subscriptions,
                 FlowTab.Home,
-                FlowTab.Shorts,
-                FlowTab.Music,
+                FlowTab.Karaoke,
                 FlowTab.Library,
                 FlowTab.Search,
                 FlowTab.Explore,
@@ -80,8 +79,10 @@ class FlowTabTest {
 
     @Test
     fun persistedIdsNeverChange() {
-        assertEquals(DEFAULT_NAV_TAB_ORDER, FlowTab.entries.map(FlowTab::id))
+        assertEquals(listOf(0, 9, 1, 2, 3, 4, 5, 6, 7, 8), DEFAULT_NAV_TAB_ORDER)
+        assertEquals(FlowTab.entries.map(FlowTab::id).toSet(), DEFAULT_NAV_TAB_ORDER.toSet())
         FlowTab.entries.forEach { tab -> assertEquals(tab, FlowTab.fromId(tab.id)) }
+        assertEquals(FlowTab.Karaoke, FlowTab.fromId(9))
     }
 
     /**

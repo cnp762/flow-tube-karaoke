@@ -34,9 +34,11 @@ import io.github.aedev.flow.data.recommendation.FlowNeuroEngine
 import io.github.aedev.flow.player.DeepFlowManager
 import io.github.aedev.flow.player.EnhancedMusicPlayerManager
 import io.github.aedev.flow.player.EnhancedPlayerManager
+import io.github.aedev.flow.karaoke.KaraokeSession
 import io.github.aedev.flow.player.GlobalPlayerState
 import io.github.aedev.flow.player.SleepTimerManager
 import io.github.aedev.flow.sync2.service.LinkedCatchUp
+import io.github.aedev.flow.ui.tv.karaoke.KaraokeDisplayScreen
 import io.github.aedev.flow.ui.components.donation.DonationPromptHost
 import io.github.aedev.flow.ui.components.equalizer.LocalEqualizerState
 import io.github.aedev.flow.ui.components.layout.LocalFlowBottomInsets
@@ -231,6 +233,7 @@ fun FlowApp(
 
     val isInPipMode by GlobalPlayerState.isInPipMode.collectAsState()
     val currentVideo by GlobalPlayerState.currentVideo.collectAsState()
+    val karaokeActive by KaraokeSession.active.collectAsStateWithLifecycle()
     val isShortsPlayerRoute = currentRoute.value == SHORTS_ROUTE_KEY
 
     LaunchedEffect(isShortsPlayerRoute) {
@@ -292,6 +295,7 @@ fun FlowApp(
             playerVisibleState = playerVisibleState,
             isInPipMode = isInPipMode,
             openOrigins = mediaOpenOrigins,
+            karaokeActive = karaokeActive,
         )
 
         val currentMusicTrack by EnhancedMusicPlayerManager.currentTrack.collectAsStateWithLifecycle()
@@ -381,8 +385,11 @@ fun FlowApp(
         // The rail is hidden only where content goes truly full screen; the expanded players cover
         // it instead, so opening them never re-lays out the page beneath.
         val currentDestinationRoute = currentEntry?.destination?.route
+        // Karaoke Display is full-bleed stage (QR + MV) — hide the rail like expanded players / Shorts.
         val isNavigationRailVisible =
             !isInPipMode &&
+                !karaokeActive &&
+                currentTab != FlowTab.Karaoke &&
                 needsOnboarding != null &&
                 currentDestinationRoute != "onboarding" &&
                 !(currentDestinationRoute == SHORTS_ROUTE_PATTERN && currentTab == null)
@@ -584,8 +591,21 @@ fun FlowApp(
         }
 
         DonationPromptHost(
-            enabled = needsOnboarding == false && !isInPipMode && !playerVisible,
+            enabled = needsOnboarding == false && !isInPipMode && !playerVisible && !karaokeActive,
             onNavigateToDonations = { navController.navigate("donations") },
         )
+
+        // Phone shell: karaoke must cover the normal video player (same as TV overlay).
+        if (karaokeActive && !isInPipMode) {
+            KaraokeDisplayScreen(
+                playerViewModel = playerViewModel,
+                onExit = {
+                    KaraokeSession.deactivate(context)
+                    val exitTab = navigationTabs.firstOrNull { it != FlowTab.Karaoke } ?: FlowTab.Home
+                    navController.navigateToTab(exitTab, defaultStartRoute)
+                },
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
     }
 }

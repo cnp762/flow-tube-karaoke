@@ -26,7 +26,12 @@ class TvShellViewModel
                 preferences.defaultNavTabIndex,
                 preferences.homeNavigationEnabled,
                 preferences.musicNavigationEnabled,
-            ) { order, defaultTabId, home, music ->
-                tvNavigation(order, defaultTabId, NavigationVisibility(home = home, music = music))
+                preferences.karaokeNavigationEnabled,
+            ) { order, defaultTabId, home, music, karaoke ->
+                tvNavigation(
+                    order,
+                    defaultTabId,
+                    NavigationVisibility(home = home, music = music, karaoke = karaoke),
+                )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     }

@@ -1,6 +1,7 @@
 package io.github.aedev.flow.ui.tv.navigation
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -118,6 +119,10 @@ fun TvNavHost(
                 onDownloadedMusicClick = playDownloadedMusic,
                 modifier = Modifier.fillMaxSize(),
             )
+        }
+        // Placeholder: FlowTvApp overlays KaraokeDisplayScreen while the session is active.
+        composable(FlowTab.Karaoke.route) {
+            Box(Modifier.fillMaxSize())
         }
         composable(TvRoutes.DOWNLOADS) {
             TvScreenFrame {

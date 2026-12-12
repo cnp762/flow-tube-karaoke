@@ -74,12 +74,14 @@ internal fun FlowPlayerSessionEffects(
     playerVisibleState: MutableState<Boolean>,
     isInPipMode: Boolean,
     openOrigins: MediaOpenOrigins,
+    karaokeActive: Boolean = false,
 ) {
     val context = LocalContext.current
     val activity = context as? ComponentActivity
     val playerUiState by playerUiStateResult
     var playerVisible by playerVisibleState
     val currentIsInPipMode by rememberUpdatedState(isInPipMode)
+    val karaokeMode by rememberUpdatedState(karaokeActive)
     val enhancedPlayerManager = remember { EnhancedPlayerManager.getInstance() }
     var autoAdvancedInMiniPlayer by remember { mutableStateOf(false) }
     val minimizeToAudioBar by remember(context) { PlayerPreferences(context).minimizeToAudioBar }
@@ -130,6 +132,7 @@ internal fun FlowPlayerSessionEffects(
 
     LaunchedEffect(playerViewModel) {
         playerViewModel.expandPlayerRequest.collect {
+            if (karaokeMode) return@collect
             val videoId = playerUiState.cachedVideo?.id
             if (!playerVisible && videoId != null) {
                 playerSheetState.open(openOrigins.sheetOriginFor(videoId))
@@ -140,7 +143,20 @@ internal fun FlowPlayerSessionEffects(
         }
     }
 
-    LaunchedEffect(playerUiState.cachedVideo?.id, playerUiState.isBackgroundPlaybackMode) {
+    // Karaoke Display owns the surface — keep the phone player sheet closed.
+    LaunchedEffect(karaokeMode) {
+        if (karaokeMode) {
+            playerVisible = false
+            playerSheetState.snapTo(PlayerSheetValue.Collapsed)
+            GlobalPlayerState.hideMiniPlayer()
+        }
+    }
+
+    LaunchedEffect(playerUiState.cachedVideo?.id, playerUiState.isBackgroundPlaybackMode, karaokeMode) {
+        if (karaokeMode) {
+            playerVisible = false
+            return@LaunchedEffect
+        }
         if (playerUiState.cachedVideo != null) {
             if (playerUiState.isBackgroundPlaybackMode) {
                 // The open player switched to sound only, or the next video kept it: it stays open.

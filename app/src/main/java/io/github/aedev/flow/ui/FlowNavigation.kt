@@ -54,7 +54,10 @@ import io.github.aedev.flow.ui.screens.shorts.ShortsScreen
 import io.github.aedev.flow.ui.screens.subscriptions.SubscriptionsScreen
 import io.github.aedev.flow.ui.screens.update.UPDATE_ROUTE
 import io.github.aedev.flow.ui.screens.update.UpdateScreen
+import io.github.aedev.flow.karaoke.KaraokeSession
+import io.github.aedev.flow.ui.tv.karaoke.KaraokeDisplayScreen
 import kotlinx.coroutines.flow.first
+import androidx.compose.ui.platform.LocalContext
 
 @UnstableApi
 fun NavGraphBuilder.flowAppGraph(
@@ -117,6 +120,18 @@ fun NavGraphBuilder.flowAppGraph(
             onPlayMix = { videos, title -> playerViewModel.playPlaylist(videos, 0, title, false) },
             onOpenDownloads = openDownloads,
             viewModel = homeViewModel,
+        )
+    }
+
+    page(FlowTab.Karaoke.route) {
+        val context = LocalContext.current
+        KaraokeDisplayScreen(
+            playerViewModel = playerViewModel,
+            onExit = {
+                KaraokeSession.deactivate(context)
+                val exitTab = FlowTab.entries.firstOrNull { it.route == defaultStartRoute } ?: FlowTab.Home
+                navController.navigateToTab(exitTab, defaultStartRoute)
+            },
         )
     }
 

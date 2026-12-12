@@ -21,7 +21,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import io.github.aedev.flow.ui.components.layout.navigation.FlowTab
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.player.EnhancedMusicPlayerManager
 import io.github.aedev.flow.player.GlobalPlayerState
@@ -43,6 +46,8 @@ import io.github.aedev.flow.ui.screens.playon.PlayOnHost
 import io.github.aedev.flow.ui.tv.components.TvSheetPresenter
 import io.github.aedev.flow.ui.tv.music.TvMusicNowPlaying
 import io.github.aedev.flow.ui.tv.navigation.TvMediaNavigator
+import io.github.aedev.flow.karaoke.KaraokeSession
+import io.github.aedev.flow.ui.tv.karaoke.KaraokeDisplayScreen
 import io.github.aedev.flow.ui.tv.player.TvPlayerScreen
 import io.github.aedev.flow.ui.tv.theme.FlowTvTheme
 import kotlinx.coroutines.flow.first
@@ -54,6 +59,7 @@ fun FlowTvApp(
     isShort: Boolean = false,
     onDeeplinkConsumed: () -> Unit = {},
     startSettings: SettingsTarget? = null,
+    startKaraoke: Boolean = false,
 ) {
     val context = LocalContext.current
     val activity = context as ComponentActivity
@@ -66,7 +72,16 @@ fun FlowTvApp(
     val activeVideo by GlobalPlayerState.currentVideo.collectAsStateWithLifecycle()
     val activeMusicTrack by EnhancedMusicPlayerManager.currentTrack.collectAsStateWithLifecycle()
     val musicPlayerState by EnhancedMusicPlayerManager.playerState.collectAsStateWithLifecycle()
+    val karaokeActive by KaraokeSession.active.collectAsStateWithLifecycle()
     var musicExpanded by rememberSaveable { mutableStateOf(false) }
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = backStackEntry?.destination?.route
+
+    LaunchedEffect(startKaraoke, currentRoute) {
+        if (startKaraoke || currentRoute == FlowTab.Karaoke.route) {
+            KaraokeSession.activate(context)
+        }
+    }
 
     // The manager restores the last session's track (paused) at startup. Only
     // surface the mini player once something has actually played this session.
@@ -170,45 +185,63 @@ fun FlowTvApp(
                 ) {
                     val video = activeVideo
                     val visibleMusicTrack = activeMusicTrack.takeIf { musicSessionActive }
-                    if (video == null && musicExpanded && visibleMusicTrack != null) {
-                        TvMusicNowPlaying(
-                            track = visibleMusicTrack,
-                            onCollapse = { musicExpanded = false },
-                        )
-                    } else if (video == null) {
-                        val tvNavigation = navigation ?: return@Surface
-                        shellState.SaveableStateProvider(SHELL_STATE_KEY) {
-                            TvShell(
-                                navigation = tvNavigation,
-                                navController = navController,
-                                homeViewModel = homeViewModel,
-                                musicPlayerViewModel = musicPlayerViewModel,
-                                onPlayVideo = ::play,
-                                onPlayPlaylist = ::playPlaylist,
-                                onPlayVideoId = { playById(it) },
-                                activeMusicTrack = visibleMusicTrack,
-                                onExpandMusic = { musicExpanded = true },
-                                startSettings = startSettings,
-                                modifier =
-                                    Modifier.onPreviewKeyEvent { event ->
-                                        // Any key after coming back means the remote has moved on.
-                                        if (event.type == KeyEventType.KeyDown) returnFocus.key = null
-                                        false
-                                    },
-                                onDismissMusic = {
-                                    musicExpanded = false
-                                    musicSessionActive = false
-                                    EnhancedMusicPlayerManager.clearCurrentTrack()
+                    when {
+                        karaokeActive -> {
+                            KaraokeDisplayScreen(
+                                playerViewModel = playerViewModel,
+                                onExit = {
+                                    closePlayer()
+                                    KaraokeSession.deactivate(context)
+                                    val startRoute = navigation?.startTab?.route ?: FlowTab.Home.route
+                                    navController.navigate(startRoute) {
+                                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
                                 },
                             )
                         }
-                    } else {
-                        TvPlayerScreen(
-                            video = video,
-                            viewModel = playerViewModel,
-                            onClose = ::closePlayer,
-                            onOpenChannel = mediaNavigator::openChannel,
-                        )
+                        video == null && musicExpanded && visibleMusicTrack != null -> {
+                            TvMusicNowPlaying(
+                                track = visibleMusicTrack,
+                                onCollapse = { musicExpanded = false },
+                            )
+                        }
+                        video == null -> {
+                            val tvNavigation = navigation ?: return@Surface
+                            shellState.SaveableStateProvider(SHELL_STATE_KEY) {
+                                TvShell(
+                                    navigation = tvNavigation,
+                                    navController = navController,
+                                    homeViewModel = homeViewModel,
+                                    musicPlayerViewModel = musicPlayerViewModel,
+                                    onPlayVideo = ::play,
+                                    onPlayPlaylist = ::playPlaylist,
+                                    onPlayVideoId = { playById(it) },
+                                    activeMusicTrack = visibleMusicTrack,
+                                    onExpandMusic = { musicExpanded = true },
+                                    startSettings = startSettings,
+                                    modifier =
+                                        Modifier.onPreviewKeyEvent { event ->
+                                            if (event.type == KeyEventType.KeyDown) returnFocus.key = null
+                                            false
+                                        },
+                                    onDismissMusic = {
+                                        musicExpanded = false
+                                        musicSessionActive = false
+                                        EnhancedMusicPlayerManager.clearCurrentTrack()
+                                    },
+                                )
+                            }
+                        }
+                        else -> {
+                            TvPlayerScreen(
+                                video = video,
+                                viewModel = playerViewModel,
+                                onClose = ::closePlayer,
+                                onOpenChannel = mediaNavigator::openChannel,
+                            )
+                        }
                     }
                 }
             }

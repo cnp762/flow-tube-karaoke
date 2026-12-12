@@ -1,271 +1,148 @@
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/banners/flow-android-dark.svg">
-    <img alt="Flow. Privacy-first YouTube and YouTube Music for Android, with recommendations that stay on your phone." src="https://assets.flow-tube.org/v1/banners/flow-android-light.svg" width="100%">
-  </picture>
+# Flow Karaoke
 
-  <h3>A privacy-respecting YouTube and YouTube Music client for Android with a local recommendation engine.</h3>
+A fork of [Flow](https://github.com/Flow-Tube/Flow) for TV Box karaoke. The TV plays the music video. Phones on the same Wi-Fi join as a remote in the browser. No phone app to install.
 
-  <p>
-  <a href="https://github.com/Flow-Tube/Flow/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-github-dark.svg"><img alt="Get it on GitHub" src="https://assets.flow-tube.org/v1/badges/pill/get-github-light.svg" height="60"></picture></a>
-  <a href="https://apt.izzysoft.de/packages/io.github.aedev.flow"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-dark.svg"><img alt="Get it on IzzyOnDroid" src="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-light.svg" height="60"></picture></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Flow-Tube/Flow/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-dark.svg"><img alt="Get it on Obtainium" src="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-light.svg" height="60"></picture></a>
-  <a href="https://github.com/Flow-Tube/Flow/releases/tag/nightly"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-nightly-dark.svg"><img alt="Try the Nightly build" src="https://assets.flow-tube.org/v1/badges/pill/get-nightly-light.svg" height="60"></picture></a>
-  </p>
-  <p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/android-dark.svg"><img alt="Android 8.0+" src="https://assets.flow-tube.org/v1/badges/split/android-light.svg" height="32"></picture>
-  <a href="https://github.com/Flow-Tube/Flow/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/release-dark.svg"><img alt="Latest release" src="https://assets.flow-tube.org/v1/badges/split/release-light.svg" height="32"></picture></a>
-  <a href="https://github.com/Flow-Tube/Flow/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/downloads-dark.svg"><img alt="Downloads" src="https://assets.flow-tube.org/v1/badges/split/downloads-light.svg" height="32"></picture></a>
-  <a href="License"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/license-dark.svg"><img alt="License: GPL-3.0" src="https://assets.flow-tube.org/v1/badges/split/license-light.svg" height="32"></picture></a>
-  <a href="#cert"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/signed-dark.svg"><img alt="Signed: SHA-256 certificate" src="https://assets.flow-tube.org/v1/badges/split/signed-light.svg" height="32"></picture></a>
-  <a href="https://opencollective.com/flow-tube"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/opencollective-dark.svg"><img alt="Open Collective backers" src="https://assets.flow-tube.org/v1/badges/split/opencollective-light.svg" height="32"></picture></a>
-  </p>
+The queue and the room server run on the TV Box. The phone is only a web client.
 
-  <p>
-    Flow is a YouTube client built with Jetpack Compose and Material 3.<br>
-    It includes FlowNeuro, a recommendation engine that runs entirely on your device — no accounts, no tracking, no data leaves your phone.
-  </p>
-  
-  <p>
-    <a href="https://github.com/Flow-Tube/Flow/releases"><b>Download APK</b></a> · 
-    <a href="https://github.com/Flow-Tube/Flow/wiki"><b>Documentation</b></a> · 
-    <a href="https://www.reddit.com/r/Flow_Official/"><b>Subreddit</b></a> · 
-    <a href="#support--donations"><b>Donate</b></a> .
-    <a href="#translate"><b>Translations</b></a>
-  </p>
-</div>
-
----
-
-## Why Flow?
-
-Most open-source YouTube clients give you playback but no way to discover new content. You either use the official app and get tracked, or you use an alternative and lose recommendations entirely.
-
-Flow gives you both. The recommendation engine learns what you like by analyzing your watch behavior locally. It never leaves your devices. You can inspect everything it knows about you, adjust it, or wipe it at any time.
-
----
-
-## Features
-
-### Video
-- High-quality playback via ExoPlayer (Media3) with resolution switching (1080p, 720p, 480p, 360p)
-- SponsorBlock — automatically skips sponsors, intros, outros, and filler
-- DeArrow — replaces clickbait thumbnails and titles with community-sourced alternatives
-- Return Youtube Dislike (RYD)
-- Background playback — listen to audio with the screen off
-- Picture-in-Picture — keep watching while using other apps
-- Casting to smart TVs and streaming devices
-- Playback speed control (0.25x to 2x)
-- Video chapters with seek jumping
-- Gesture controls for brightness, volume, and seeking
-- Subtitles with customizable font size, color, and background
-- Downloads with VP9, AV1, and standard format support
-- Resume playback from where you left off
-
-### Music
-- Dedicated music player with album art and audio visualizations
-- Queue management with add, remove, and reorder
-- Shuffle and repeat (single/all)
-- Persistent mini player across the app
-- Synchronized lyrics display
-- Fetches tracks from YouTube Music
-- Playback speed control for music playback
-
-### Recommendations (FlowNeuro Engine)
-- Runs 100% on-device — no server, no telemetry, no account needed
-- Learns from what you watch, skip, like, dislike, search for, and how long you watch
-- Distinguishes weekday and weekend patterns, morning and night preferences
-- Detects when you're getting bored of a topic and mixes in new content
-- Prevents your feed from collapsing into the same 2-3 topics
-- Surfaces related videos from your recent watches to create natural topic transitions
-- Uses engagement signals (like-to-view ratios) to filter out low-quality content
-- Full transparency dashboard — see what the algorithm knows and why it recommended something
-- Export/import your entire recommendation profile as a file
-
-### Library
-- Local watch history
-- Favorites and custom playlists
-- Shorts feed with bookmarking
-- Continue watching shelf
-- Subscription management with cached feeds
-
-### Privacy
-- No Google account required
-- No ads, analytics, or tracking
-- All data stored locally on your device
-- Import subscriptions and history from NewPipe
-- Export or delete everything at any time
-
-### Appearance
-- 11 themes: Light, Dark, OLED Black, Ocean Blue, Forest Green, Sunset Orange, Purple Nebula, Midnight Black, Rose Gold, Arctic Ice, Crimson Red
-- Built entirely with Jetpack Compose and Material 3
-
----
-
-## Screenshots
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><b>Home Feed</b><br><img src="Assets/Home.jpeg" width="240"></td>
-      <td align="center"><b>Video Player</b><br><img src="Assets/VideoPlayer.jpeg" width="240"></td>
-      <td align="center"><b>Shorts</b><br><img src="Assets/Shorts.jpeg" width="240"></td>
-    </tr>
-  </table>
-  <details>
-    <summary><b>More screenshots</b></summary>
-    <table>
-      <tr>
-        <td align="center"><b>Subscriptions</b><br><img src="Assets/Subscriptions.jpeg" width="240"></td>
-        <td align="center"><b>Channel View</b><br><img src="Assets/Channel.jpeg" width="240"></td>
-        <td align="center"><b>Playlist</b><br><img src="Assets/Playlist.jpeg" width="240"></td>
-      </tr>
-      <tr>
-        <td align="center"><b>Music Hub</b><br><img src="Assets/Music.jpeg" width="240"></td>
-        <td align="center"><b>Music Player</b><br><img src="Assets/MusicPlayer.jpeg" width="240"></td>
-        <td align="center"><b>Lyrics</b><br><img src="Assets/Lyrics.jpeg" width="240"></td>
-      </tr>
-      <tr>
-        <td align="center"><b>Artist Page</b><br><img src="Assets/Artist.jpeg" width="240"></td>
-        <td align="center"><b>Album</b><br><img src="Assets/Album.jpeg" width="240"></td>
-        <td align="center"><b>Your Library</b><br><img src="Assets/Library.jpeg" width="240"></td>
-      </tr>
-      <tr>
-        <td align="center"><b>Your Taste</b><br><img src="Assets/YourTaste.jpeg" width="240"></td>
-        <td align="center"></td>
-        <td align="center"></td>
-      </tr>
-    </table>
-  </details>
-</div>
-
----
 ## Download
 
-### Stable Release
+TV Box release, Android 8.0 or newer. One APK covers `arm64-v8a` and `armeabi-v7a`.
 
-<div align="center">
-  <a href="https://github.com/Flow-Tube/Flow/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-github-dark.svg"><img alt="Get it on GitHub" src="https://assets.flow-tube.org/v1/badges/pill/get-github-light.svg" height="60"></picture></a>
-  <a href="https://apt.izzysoft.de/packages/io.github.aedev.flow"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-dark.svg"><img alt="Get it on IzzyOnDroid" src="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-light.svg" height="60"></picture></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Flow-Tube/Flow/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-dark.svg"><img alt="Get it on Obtainium" src="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-light.svg" height="60"></picture></a>
-</div>
+[flow-karaoke-tvbox-release.apk](apk/flow-karaoke-tvbox-release.apk)
 
-#### Which APK should I download?
+`io.github.aedev.flowkaraoke` · version `0.1.0-karaoke` · signed release build.
 
-Each release has six APKs: three device types, each in a GitHub build and a FOSS build.
+Sideload that file on the TV Box. It is not a debug build.
 
-| Your device | GitHub build | FOSS build |
-| :--- | :--- | :--- |
-| Most phones and tablets (64-bit, `arm64-v8a`) | `flow-arm64-v8a.apk` | `flow-foss-arm64-v8a.apk` |
-| Older 32-bit phones (`armeabi-v7a`) | `flow-armeabi-v7a.apk` | `flow-foss-armeabi-v7a.apk` |
-| Any device (universal, larger download) | `flow.apk` | `flow-foss.apk` |
+## Screens
 
-- **Not sure?** `flow-arm64-v8a.apk` works on almost every phone. `flow.apk` works on all of them.
-- **GitHub build:** updates itself from inside the app and supports Discord Rich Presence.
-- **FOSS build:** the same app without the built-in updater and the Discord integration. This is the build on IzzyOnDroid; update it through IzzyOnDroid or Obtainium.
-- `checksums.txt` in each release lists the SHA-256 of every APK.
+Phone remote, same Wi-Fi, no install:
 
-### Nightly Build
-> ⚠️ Nightly builds are unstable and may contain bugs. Use at your own risk.
+<p>
+  <img src="docs/screenshots/remote-search.jpg" width="240" alt="Remote: search songs and add them to the queue">
+  &nbsp;
+  <img src="docs/screenshots/remote-queue.jpg" width="240" alt="Remote: now playing, queue, play and pause">
+</p>
 
-Flow Nightly is built from every commit to `main`. It installs next to the stable app as a separate app called **Flow Nightly**, keeps its own data, and updates itself to each new nightly from inside the app.
+TV: fullscreen video, queue on the left, QR code and room code at the top.
 
-<div align="center">
-  <a href="https://github.com/Flow-Tube/Flow/releases/tag/nightly"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-nightly-dark.svg"><img alt="Try the Nightly build" src="https://assets.flow-tube.org/v1/badges/pill/get-nightly-light.svg" height="60"></picture></a>
-</div>
+<p>
+  <img src="docs/screenshots/tv-display.jpg" width="720" alt="TV: karaoke video, up next, and room QR">
+</p>
 
-### Requirements 
-**Minimum Requirement:** Android 8.0+
-<a id="cert"></a>
-### Verifying Authenticity
-To ensure the authenticity of the APK and verify it has not been tampered with, you can check the signing certificate fingerprint using tools like [AppVerifier](https://github.com/soupslurpr/AppVerifier).
+## Use it
 
-**Release Certificate SHA-256 Fingerprint:**
-`43:22:29:4E:D4:CA:A2:D4:29:41:40:09:58:18:08:0F:FE:8A:CC:1F:BE:3C:DC:76:10:7D:F4:5C:52:86:BE:40`
+1. Install the APK on a TV Box (Android 8.0 or newer).
+2. Open the **Karaoke** tab. The TV plays fullscreen and shows a QR code at the top.
+3. Put the phone and the TV Box on the same Wi-Fi. Guest networks that isolate clients will not work.
+4. Scan the QR, or open `http://<tv-ip>:8765/r/<room-code>`. You can paste the TV URL or IP if the scan fails.
+5. Enter a name (1–24 characters), search, and add songs. Several phones can join one room. Each song shows who added it.
 
----
+The QR changes when the TV’s IP changes. Leave Karaoke and open it again to refresh the code. After someone has joined and a song is playing, the QR tucks away. Tap the QR icon to pin it again.
 
-<a id="support--donations"></a>
-## 💰 Support Development
+## On the TV
 
-Flow is a free and open-source project. As an independent developer without traditional banking access, keeping this project alive relies entirely on community support. 
+- Fullscreen video. Lyrics on screen are the ones already burned into the karaoke video. The app does not fetch a separate lyric track.
+- The first song in the queue starts on its own.
+- **Up next** shows the thumbnail, title, and who added it. The control bar hides after a few seconds while a song is playing.
+- QR and room code sit at the top right. Hide or show them with the eye / QR button.
+- Host controls on the TV: **Play / Pause**, **Next**, **Exit karaoke**.
+- Search and add songs on the TV itself: the magnifying glass while a song is playing, or the search field when the queue is empty.
 
-**The easiest way to support Flow is [Open Collective](https://opencollective.com/flow-tube)**, where every contribution and expense is public. Patreon is also available for card, PayPal or Apple Pay, monthly or as a one-time tip.
+## On the phone
 
-<a href="https://opencollective.com/flow-tube"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/support-opencollective-dark.svg"><img alt="Support Flow on Open Collective" src="https://assets.flow-tube.org/v1/badges/pill/support-opencollective-light.svg" height="60"></picture></a>
-<a href="https://patreon.com/A_EDev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/support-patreon-tonal-dark.svg"><img alt="Support Flow on Patreon" src="https://assets.flow-tube.org/v1/badges/pill/support-patreon-tonal-light.svg" height="60"></picture></a>
+The web UI ships inside the app (`remote-web/`). The TV serves it. Queue logic stays on the TV.
 
-<br>
+- Join with a name. The room-code pill and green dot show that the link is live. If the connection drops, the page says so and you reload to rejoin.
+- Search goes through the TV. Queries append “karaoke” by default. Chips: All, Nhạc Trẻ, Bolero, Remix, Song Ca, Nhạc Vàng, Thiếu Nhi, Cách Mạng.
+- Voice search appears when the browser exposes speech recognition. See [HTTP on the local network](#http-on-the-local-network).
+- **Library**: results and an Add button. The current song and songs already queued are labeled.
+- **Queue**: now playing, up next, and a count. Your own songs can move up, move down, or be removed.
+- Dock: play / pause, next.
+- **Settings**, stored on the phone: TV volume, restart the current song, karaoke-only search, lock controls (blocks play, next, restart, and volume), light vibration, list font size.
 
-**Prefer to send Crypto directly?**
-If you already use crypto, you can send it directly to my wallets below:
+## Network
 
-| Coin | Network | Address |
-| :--- | :--- | :--- |
-| **USDT** | TRC20 (Tron) | `TRz7VDrTWwCLCfQmYBEJakqcZgbFNWfUMP` |
-| **Bitcoin** | BTC | `bc1qgmkkxxvzvsymtpfazqfl93jw6k4jgy0xmrtnv8` |
-| **Ethereum** | ERC-20 | `0xfbac6f464fec7fe458e318971a42ba45b305b70e` |
-| **Solana** | SOL | `7b3SLgiVPb8qQUvERSPGRWoFoiGEDvkFuY98M1GEngug` |
-| **Monero** | XMR | `8AgaxZnpEvT8VXJpczpL7BQejwSEw97saJmKYqq4zKErbe9bkYSwUhJ813msPPbdYhF11oz4N7tfEj4Zi6k27fKD83ca1if` |
+- Same LAN (same SSID / subnet). Ethernet on the TV Box is fine.
+- Guest Wi-Fi with **AP / client isolation** cannot open `http://<tv-ip>:8765`.
 
-*Your support helps me maintain the project and add amazing new features!*
+More detail: [docs/TVBOX-WIFI.md](docs/TVBOX-WIFI.md).
 
----
+### HTTP on the local network
 
-## 🙏 Acknowledgments
+The join URL is plain `http://` on the TV’s LAN address, for example `http://192.168.1.20:8765/r/C6T3`. That is the link the QR encodes. Private addresses such as `192.168.x.x`, `10.x`, and `172.16.x` stay open in normal phone browsers. Chrome’s default “Always use secure connections” asks before a public site that is still on HTTP, and it leaves these private addresses alone. Safari on iPhone opens them the same way. Search, the queue, and the WebSocket all work on that page.
 
-Flow stands on the shoulders of giants. Special thanks to:
+A public certificate authority will not issue a trusted certificate for a LAN address, because that address is not unique on the internet. The room stays on HTTP so a guest can scan the QR and land in the browser.
 
-*   **[NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor):** Where Flow's data extraction began, and the source of the relative-date word lists Flow still ships.
-*   **[NewPipe](https://github.com/TeamNewPipe/NewPipe):** For inspiration from their solid foundation for YouTube data handling.
-*   **[PipePipe](https://codeberg.org/NullPointerException/PipePipe):** For their SABR and InnerTube playback implementation, which guided Flow's YouTube streaming pipeline.
-*   **[PipePipe Developer Docs](https://priveetee.github.io/Docs-PipePipe/):** For their reference documentation on SABR, BotGuard/PoToken attestation, and InnerTube extraction internals.
-*   **[MetroList](https://github.com/MetrolistGroup/Metrolist):** Inspiration for the Hybrid Music fetching approach, Lyrics handling and some icons design references.
-*   **[LibreTube](https://github.com/LibreTube/LibreTube):** Inspiration for SponsorBlock and DeArrow handling and some icons design references.
-*   **[ExoPlayer](https://github.com/google/ExoPlayer):** The gold standard for Android media playback.
-*   **[Jetpack Compose](https://developer.android.com/jetpack/compose):** For enabling the beautiful, modern UI.
-*   **[Material Design 3](https://m3.material.io/):** For the design system and guidelines.
+A few phones still fail to open the page:
 
----
+- **Chrome set to warn on every connection, including private sites.** That option is off by default. If the warning appears, tap continue once. Chrome remembers the choice.
+- **The QR was opened inside Zalo, Facebook, or Messenger.** Those in-app browsers cannot reach an address inside the house. Copy the link and open it in Chrome or Safari.
+- **Guest Wi-Fi that isolates clients.** The URL can be correct and the phone still cannot reach the TV. Use a normal LAN.
 
-<div align="center">
+Voice search needs a secure page (HTTPS or `localhost`). On this HTTP page the microphone does not run. Typing a search still works.
 
-<a id="translate"></a>
-## Translations
-Help translate Flow into your language! 
+## Build
 
-<a href="https://hosted.weblate.org/engage/flow/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/translate-dark.svg"><img alt="Help translate on Weblate" src="https://assets.flow-tube.org/v1/badges/pill/translate-light.svg" height="60"></picture></a>
+JDK and the Android SDK. The Gradle wrapper is in the repo.
 
-[![Translation status](https://hosted.weblate.org/widget/flow/strings/horizontal-auto.svg)](https://hosted.weblate.org/engage/flow/)
-</div>
+```bash
+# Phone / emulator (all ABIs)
+./gradlew :app:assembleGithubPhoneDebug
 
----
+# TV Box — armeabi-v7a + arm64-v8a, plus a universal APK
+./gradlew :app:assembleGithubTvboxDebug
+```
 
-## 📄 License & Copyright
+Debug APKs for the TV Box:
 
-**Flow** is Free Software: You can use, study, share, and improve it at your will.
-It is distributed under the **GNU General Public License v3 (GPLv3)**.
+`app/build/outputs/apk/githubTvbox/debug/`
 
-**Copyright © 2025-2026 A-EDev**
+- `app-github-tvbox-arm64-v8a-debug.apk` — most TV boxes
+- `app-github-tvbox-armeabi-v7a-debug.apk` — 32-bit boxes
+- `app-github-tvbox-universal-debug.apk` — both
 
-> 🚨 **For Developers:**
-> This license requires that any project using Flow's source code (including the `FlowNeuroEngine` algorithm) must also be **Open Source** under the GPLv3 license. You may not use this code in a proprietary or closed-source application.
+`applicationId`: `io.github.aedev.flowkaraoke`  
+`minSdk`: 26 (Android 8.0)  
+`versionName`: `0.1.0-karaoke`
 
----
+The remote UI (Vite + React) is built into the app assets:
 
-## Star History
+```bash
+cd remote-web && npm install && npm run build
+```
 
-<a href="https://github.com/Flow-Tube/Flow/stargazers">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/stars/stars-flow-android-dark.svg">
-    <img alt="Star history of Flow for Android" src="https://assets.flow-tube.org/v1/stars/stars-flow-android-light.svg" width="100%">
-  </picture>
-</a>
+Output goes to `app/src/main/assets/karaoke-remote/`. The repo already contains a built copy. Rebuild only after changing `remote-web/`.
 
----
+## Port and API
 
-<div align="center">
-  <a href="https://github.com/Flow-Tube"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/part-of-flow-dark.svg"><img alt="Part of the Flow ecosystem" src="https://assets.flow-tube.org/v1/badges/pill/part-of-flow-light.svg" height="60"></picture></a>
-  <br><br>
-  <sub>Made with ❤️ by A-EDev</sub>
-</div>
+Default port **8765**. The QR is `http://<ipv4>:8765/r/<roomCode>`.
+
+| Method | Path | Role |
+|---|---|---|
+| GET | `/health` | TV is up |
+| GET | `/room` | Room snapshot |
+| POST | `/session` | Create a remote session |
+| GET | `/search?q=&karaoke=` | Search videos through the TV |
+| POST | `/queue` | Add a song |
+| PATCH | `/queue/:id` | Move it (`top`, `up`, `down`) |
+| DELETE | `/queue/:id` | Remove it (your song, or the host) |
+| POST | `/control` | `toggle`, `next`, `restart`, `vol_up`, `vol_down` |
+| GET | `/r/{code}` | Remote page |
+| WS | `/ws` | Live room updates |
+
+Layout of the code: [docs/ARCHITECTURE-karaoke.md](docs/ARCHITECTURE-karaoke.md).
+
+## Docs
+
+- [docs/UI-CONTRACT.md](docs/UI-CONTRACT.md) — Display and Remote layout
+- [docs/SPEC-backlog.md](docs/SPEC-backlog.md) — acceptance criteria
+- [docs/TVBOX-WIFI.md](docs/TVBOX-WIFI.md) — Wi-Fi, QR, kiosk
+
+## License
+
+**GPL-3.0**, inherited from [Flow](https://github.com/Flow-Tube/Flow). See [License](License).
+
+RoomServer is part of the app, so a distributed APK is GPL for Flow Karaoke as a whole. `remote-web/` is MIT on its own. Once those files are packed into the APK assets, they follow the app’s GPL terms.
+
+This is not an official Flow release. Upstream: [Flow-Tube/Flow](https://github.com/Flow-Tube/Flow).

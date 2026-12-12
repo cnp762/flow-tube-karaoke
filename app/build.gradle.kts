@@ -57,11 +57,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.aedev.flow"
+        applicationId = "io.github.aedev.flowkaraoke"
         minSdk = 26
         targetSdk = 36
-        versionCode = 20
-        versionName = "3.0.5"
+        versionCode = 1
+        versionName = "0.1.0-karaoke"
 
         buildConfigField("int", "NIGHTLY_RUN", "0")
         buildConfigField("String", "APP_LANGUAGE_TAGS", "\"${(listOf("en") + translatedLocaleTags()).joinToString(",")}\"")
@@ -74,9 +74,9 @@ android {
             useSupportLibrary = true
         }
 
-        // Support all architectures for maximum device compatibility
+        // Flow Karaoke targets TV Box; keep ARM by default. Phone flavor may widen filters.
         ndk {
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
         }
     }
 
@@ -91,12 +91,13 @@ android {
         abi {
             isEnable = true
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            // TV Box first: ARM only (matches plan). Emulator/x86 builds use githubPhone with filters widened below.
+            include("armeabi-v7a", "arm64-v8a")
             isUniversalApk = true
         }
     }
 
-    flavorDimensions += "version"
+    flavorDimensions += listOf("version", "device")
     productFlavors {
         create("github") {
             dimension = "version"
@@ -107,6 +108,21 @@ android {
         create("foss") {
             dimension = "version"
             buildConfigField("Boolean", "UPDATER_ENABLED", "false")
+        }
+        create("phone") {
+            dimension = "device"
+            isDefault = true
+            ndk {
+                abiFilters.clear()
+                abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            }
+        }
+        create("tvbox") {
+            dimension = "device"
+            ndk {
+                abiFilters.clear()
+                abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
+            }
         }
     }
 

@@ -215,8 +215,14 @@ internal fun navigationBarShown(
     onInnerPages: Boolean,
 ): Boolean = currentTab.showsNavigationBar(onSearch) || (onInnerPages && currentTab == null && route in PAGES_WITH_NAVIGATION_BAR)
 
-/** Search is a tab, but it keeps the back-button layout of the other search screens, so no bar unless [onSearch] asks for it. */
-internal fun FlowTab?.showsNavigationBar(onSearch: Boolean = false): Boolean = this != null && (this != FlowTab.Search || onSearch)
+/**
+ * Search keeps the back-button layout of other search screens, so no bar unless [onSearch] asks for it.
+ * Karaoke Display is immersive (QR + MV), so it never shows the bar.
+ */
+internal fun FlowTab?.showsNavigationBar(onSearch: Boolean = false): Boolean =
+    this != null &&
+        this != FlowTab.Karaoke &&
+        (this != FlowTab.Search || onSearch)
 
 internal fun youtubeChannelUrl(channelIdOrHandle: String): String? {
     val value = channelIdOrHandle.trim()

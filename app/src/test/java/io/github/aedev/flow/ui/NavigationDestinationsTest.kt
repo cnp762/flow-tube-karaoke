@@ -74,15 +74,20 @@ class NavigationDestinationsTest {
     }
 
     @Test
-    fun searchIsTheOnlyTabWithoutTheBar() {
-        FlowTab.entries.forEach { tab -> assertEquals(tab != FlowTab.Search, tab.showsNavigationBar()) }
+    fun searchAndKaraokeHideTheBarByDefault() {
+        FlowTab.entries.forEach { tab ->
+            assertEquals(tab != FlowTab.Search && tab != FlowTab.Karaoke, tab.showsNavigationBar())
+        }
         assertFalse((null as FlowTab?).showsNavigationBar())
         assertTrue(FlowTab.Home.showsNavigationBar())
+        assertFalse(FlowTab.Karaoke.showsNavigationBar())
     }
 
     @Test
     fun theSwitchPutsTheBarOnSearchOnly() {
-        FlowTab.entries.forEach { tab -> assertTrue(tab.showsNavigationBar(onSearch = true)) }
+        FlowTab.entries.forEach { tab ->
+            assertEquals(tab != FlowTab.Karaoke, tab.showsNavigationBar(onSearch = true))
+        }
         assertFalse((null as FlowTab?).showsNavigationBar(onSearch = true))
     }
 

@@ -51,6 +51,7 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Device Sync (FLOW-SYNC/1): resolve the host LAN IP for the QR code. -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- Device Sync: scan the peer's QR code to receive the session key out-of-band. -->
@@ -296,6 +297,37 @@
             android:exported="false"
             android:foregroundServiceType="dataSync">
         </service>
+
+        <!-- Karaoke LAN RoomServer (queue + web remote) on the TV Box. -->
+        <service
+            android:name=".karaoke.KaraokeRoomService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <receiver
+            android:name=".karaoke.KaraokeBootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Optional kiosk HOME entry (disabled until enabled via package manager). -->
+        <activity-alias
+            android:name=".KaraokeHomeAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/app_launcher_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
         
         <!-- Notification action receiver for downloads and other actions -->
         <receiver 
