@@ -8,11 +8,19 @@ object VideoSurfacePolicy {
      * TextureView below Android 14 exists only for phone picture-in-picture, which froze on a
      * SurfaceView there. The TV interface never enters PiP, and a TextureView makes every video
      * frame redraw the whole window: on a TV chip that drops frames while the audio carries on (#2205).
+     *
+     * [wirelessMirror] is the only reason a TV leaves SurfaceView: a mirrored framebuffer often
+     * skips the SurfaceView overlay and the TV shows a black picture. It stays false unless a
+     * wireless display is actually attached, so a box that is only on HDMI keeps this path.
      */
     fun usesSurfaceView(
         sdkInt: Int,
         tvInterface: Boolean = false,
-    ): Boolean = tvInterface || sdkInt >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+        wirelessMirror: Boolean = false,
+    ): Boolean {
+        if (wirelessMirror) return false
+        return tvInterface || sdkInt >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+    }
 
     /** A destroyed SurfaceView surface must come back before video is turned on again; a TextureView keeps its own. */
     fun canRestoreVideoOutput(

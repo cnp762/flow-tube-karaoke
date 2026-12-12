@@ -89,6 +89,7 @@ fun VideoPlayerSurface(
     val localAmbientFrames = remember { AmbientFrameHolder() }
     val frames = ambientFrames ?: localAmbientFrames
     val context = LocalContext.current
+    val wirelessMirror = rememberWirelessMirror()
     val density = LocalDensity.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var surfaceRestoreTrigger by remember { mutableIntStateOf(0) }
@@ -109,9 +110,15 @@ fun VideoPlayerSurface(
     val cornerRadiusPx = with(density) { cornerRadiusDp.dp.toPx() }
 
     val playerView =
-        remember(spherical, tvInterface) {
-            Log.d("EnhancedVideoPlayer", "Creating shared PlayerView (sdk=${Build.VERSION.SDK_INT} spherical=$spherical)")
-            (LayoutInflater.from(context).inflate(flowPlayerViewLayout(spherical, tvInterface), null) as PlayerView).apply {
+        remember(spherical, tvInterface, wirelessMirror) {
+            Log.d(
+                "EnhancedVideoPlayer",
+                "Creating shared PlayerView (sdk=${Build.VERSION.SDK_INT} spherical=$spherical mirror=$wirelessMirror)",
+            )
+            (LayoutInflater.from(context).inflate(
+                flowPlayerViewLayout(spherical, tvInterface, wirelessMirror),
+                null,
+            ) as PlayerView).apply {
                 layoutParams =
                     FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,

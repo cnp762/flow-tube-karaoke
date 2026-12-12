@@ -60,6 +60,46 @@ class VideoSurfacePolicyTest {
     }
 
     @Test
+    fun `a wireless mirror forces a texture view even on a tv`() {
+        assertThat(
+            VideoSurfacePolicy.usesSurfaceView(
+                sdkInt = Build.VERSION_CODES.P,
+                tvInterface = true,
+                wirelessMirror = true,
+            ),
+        ).isFalse()
+    }
+
+    @Test
+    fun `without a wireless mirror a tv stays on a surface view`() {
+        assertThat(
+            VideoSurfacePolicy.usesSurfaceView(
+                sdkInt = Build.VERSION_CODES.P,
+                tvInterface = true,
+                wirelessMirror = false,
+            ),
+        ).isTrue()
+    }
+
+    @Test
+    fun `without a wireless mirror phones keep today's split at Android 14`() {
+        assertThat(
+            VideoSurfacePolicy.usesSurfaceView(
+                sdkInt = Build.VERSION_CODES.TIRAMISU,
+                tvInterface = false,
+                wirelessMirror = false,
+            ),
+        ).isFalse()
+        assertThat(
+            VideoSurfacePolicy.usesSurfaceView(
+                sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
+                tvInterface = false,
+                wirelessMirror = false,
+            ),
+        ).isTrue()
+    }
+
+    @Test
     fun `video output stays disabled while display is not interactive`() {
         assertThat(
             VideoSurfacePolicy.canRestoreVideoOutput(
