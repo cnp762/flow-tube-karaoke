@@ -34,6 +34,12 @@ class GitHubReleaseTest {
     }
 
     @Test
+    fun `the karaoke release apk is the universal build`() {
+        assertThat(selectApk(listOf(asset("flow-karaoke-release.apk")), listOf("arm64-v8a"))?.name)
+            .isEqualTo("flow-karaoke-release.apk")
+    }
+
+    @Test
     fun `a foss build is never picked`() {
         assertThat(selectApk(listOf(asset("flow-foss.apk"), asset("flow.apk")), listOf("arm64-v8a"))?.name).isEqualTo("flow.apk")
     }

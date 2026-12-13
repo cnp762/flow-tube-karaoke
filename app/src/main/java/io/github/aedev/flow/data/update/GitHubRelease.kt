@@ -9,6 +9,7 @@ private val ReleaseJson = Json { ignoreUnknownKeys = true }
 private const val SHA256_PREFIX = "sha256:"
 private const val FOSS_PREFIX = "flow-foss"
 private const val UNIVERSAL_APK = "flow.apk"
+private const val KARAOKE_APK = "flow-karaoke-release.apk"
 private const val APK_SUFFIX = ".apk"
 private val NightlyApk = Regex("""flow-nightly-(\d+)\.apk""", RegexOption.IGNORE_CASE)
 
@@ -87,9 +88,18 @@ internal fun selectApk(
     if (splits.isNotEmpty()) {
         return supportedAbis.firstNotNullOfOrNull { abi -> splits.firstOrNull { it.name.equals("flow-$abi.apk", ignoreCase = true) } }
     }
-    val publishesSplits = github.any { it.name.startsWith("flow-", ignoreCase = true) }
-    if (publishesSplits && github.none { it.name.equals(UNIVERSAL_APK, ignoreCase = true) }) return null
-    return github.firstOrNull { it.name.equals(UNIVERSAL_APK, ignoreCase = true) } ?: github.firstOrNull()
+    val publishesSplits =
+        github.any {
+            it.name.startsWith("flow-", ignoreCase = true) && !it.name.equals(KARAOKE_APK, ignoreCase = true)
+        }
+    val universal =
+        github.any {
+            it.name.equals(UNIVERSAL_APK, ignoreCase = true) || it.name.equals(KARAOKE_APK, ignoreCase = true)
+        }
+    if (publishesSplits && !universal) return null
+    return github.firstOrNull { it.name.equals(UNIVERSAL_APK, ignoreCase = true) }
+        ?: github.firstOrNull { it.name.equals(KARAOKE_APK, ignoreCase = true) }
+        ?: github.firstOrNull()
 }
 
 private fun GitHubAsset.toReleaseApk(): ReleaseApk =
