@@ -10,7 +10,7 @@ Signed release for Android 8.0 or newer. The same APK runs on phones, tablets, a
 
 [flow-karaoke-release.apk](apk/flow-karaoke-release.apk)
 
-`io.github.aedev.flowkaraoke` · version `0.1.2-karaoke` · signed release build. The in-app updater checks [this repo's releases](https://github.com/cnp762/flow-tube-karaoke/releases), not Flow. A release is newer only when its tag is above the installed version, and the asset is named `flow-karaoke-release.apk`.
+`io.github.aedev.flowkaraoke` · version `0.1.3-karaoke` · signed release build. The in-app updater checks [this repo's releases](https://github.com/cnp762/flow-tube-karaoke/releases), not Flow. A release is newer only when its tag is above the installed version, and the asset is named `flow-karaoke-release.apk`.
 
 Sideload that file on the phone, tablet, or TV box that should show the video. It is not a debug build.
 
@@ -108,7 +108,7 @@ Debug APKs, if you need them, land in:
 
 `applicationId`: `io.github.aedev.flowkaraoke`  
 `minSdk`: 26 (Android 8.0)  
-`versionName`: `0.1.2-karaoke`
+`versionName`: `0.1.3-karaoke`
 
 The remote UI (Vite + React) is built into the app assets:
 

@@ -60,8 +60,8 @@ android {
         applicationId = "io.github.aedev.flowkaraoke"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.1.2-karaoke"
+        versionCode = 4
+        versionName = "0.1.3-karaoke"
 
         buildConfigField("int", "NIGHTLY_RUN", "0")
         buildConfigField("String", "APP_LANGUAGE_TAGS", "\"${(listOf("en") + translatedLocaleTags()).joinToString(",")}\"")
