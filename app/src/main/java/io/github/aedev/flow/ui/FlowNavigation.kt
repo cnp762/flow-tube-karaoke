@@ -55,10 +55,7 @@ import io.github.aedev.flow.ui.screens.subscriptions.SubscriptionsScreen
 import io.github.aedev.flow.ui.screens.update.UPDATE_ROUTE
 import io.github.aedev.flow.ui.screens.update.UpdateScreen
 import io.github.aedev.flow.karaoke.KaraokeSession
-import io.github.aedev.flow.ui.tv.karaoke.KaraokeDisplayScreen
 import kotlinx.coroutines.flow.first
-import androidx.compose.ui.platform.LocalContext
-
 @UnstableApi
 fun NavGraphBuilder.flowAppGraph(
     navController: NavHostController,
@@ -124,15 +121,8 @@ fun NavGraphBuilder.flowAppGraph(
     }
 
     page(FlowTab.Karaoke.route) {
-        val context = LocalContext.current
-        KaraokeDisplayScreen(
-            playerViewModel = playerViewModel,
-            onExit = {
-                KaraokeSession.deactivate(context)
-                val exitTab = FlowTab.entries.firstOrNull { it.route == defaultStartRoute } ?: FlowTab.Home
-                navController.navigateToTab(exitTab, defaultStartRoute)
-            },
-        )
+        // The shell overlay is the only Karaoke Display. A second screen on this page
+        // took the shared player surface and left the one on top black.
     }
 
     page(UPDATE_ROUTE) {

@@ -242,6 +242,7 @@ fun KaraokeDisplayScreen(
                 resizeMode = 0, // FIT: contain, centered — no stretch / no side-crop skew
                 modifier = Modifier.fillMaxSize(),
                 tvInterface = true,
+                reclaimSurface = true,
             )
         } else {
             IdleStage(

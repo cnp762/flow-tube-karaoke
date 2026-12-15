@@ -288,6 +288,7 @@ fun FlowApp(
 
         val activeVideo = playerUiState.cachedVideo
 
+        val karaokeOnTop = (karaokeActive || currentRoute.value == FlowTab.Karaoke.route) && !isInPipMode
         FlowPlayerSessionEffects(
             playerSheetState = playerSheetState,
             playerViewModel = playerViewModel,
@@ -295,7 +296,7 @@ fun FlowApp(
             playerVisibleState = playerVisibleState,
             isInPipMode = isInPipMode,
             openOrigins = mediaOpenOrigins,
-            karaokeActive = karaokeActive,
+            karaokeActive = karaokeOnTop,
         )
 
         val currentMusicTrack by EnhancedMusicPlayerManager.currentTrack.collectAsStateWithLifecycle()
@@ -568,6 +569,7 @@ fun FlowApp(
             bottomInsets = bottomInsets,
             openOrigins = mediaOpenOrigins,
             snackbarHostState = snackbarHostState,
+            karaokeActive = karaokeOnTop,
         )
 
         androidx.compose.material3.SnackbarHost(
@@ -595,8 +597,9 @@ fun FlowApp(
             onNavigateToDonations = { navController.navigate("donations") },
         )
 
-        // Phone shell: karaoke must cover the normal video player (same as TV overlay).
-        if (karaokeActive && !isInPipMode) {
+        // Phone shell: one Karaoke Display, covering the normal player. The tab page stays empty
+        // so it does not attach a second surface underneath this one.
+        if (karaokeOnTop) {
             KaraokeDisplayScreen(
                 playerViewModel = playerViewModel,
                 onExit = {

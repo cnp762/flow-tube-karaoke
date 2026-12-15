@@ -43,6 +43,66 @@ class WirelessMirrorTest {
     }
 
     @Test
+    fun `samsung smart view names the tv and uses a wifi display id`() {
+        assertThat(
+            WirelessMirror.isCastSink(
+                MirrorDisplay(
+                    isDefault = false,
+                    name = "[TV] Samsung 7 Series (49)",
+                    type = null,
+                    uniqueId = "wifi:fe:03:9f:f1:1f:ee",
+                ),
+            ),
+        ).isTrue()
+        assertThat(
+            WirelessMirror.isCastSink(
+                MirrorDisplay(
+                    isDefault = false,
+                    name = "HiddenSpace",
+                    type = null,
+                    uniqueId = "virtual:com.samsung.android.smartmirroring,10251,HiddenSpace,10",
+                ),
+            ),
+        ).isTrue()
+    }
+
+    @Test
+    fun `an active wifi display session mirrors even when only the panel is listed`() {
+        assertThat(
+            WirelessMirror.isActive(
+                listOf(MirrorDisplay(isDefault = true, name = "Built-in Screen", type = 1)),
+                wifiDisplayConnected = true,
+            ),
+        ).isTrue()
+        assertThat(
+            WirelessMirror.isActive(
+                listOf(MirrorDisplay(isDefault = true, name = "Built-in Screen", type = 1)),
+                wifiDisplayConnected = false,
+            ),
+        ).isFalse()
+    }
+
+    @Test
+    fun `google cast is a remote presentation, not a wifi display`() {
+        assertThat(WirelessMirror.isRemotePresentation(displayId = null)).isFalse()
+        assertThat(WirelessMirror.isRemotePresentation(displayId = 0)).isFalse()
+        assertThat(WirelessMirror.isRemotePresentation(displayId = 31)).isTrue()
+        assertThat(
+            WirelessMirror.isActive(
+                listOf(MirrorDisplay(isDefault = true, name = "Built-in Screen", type = 1)),
+                remotePresentation = true,
+            ),
+        ).isTrue()
+        assertThat(
+            WirelessMirror.isCastSink(
+                MirrorDisplay(false, "Living Room", null, uniqueId = "virtual:com.google.android.gms,10000,Living Room,4"),
+            ),
+        ).isTrue()
+        assertThat(WirelessMirror.isCastSink(MirrorDisplay(false, "Google Cast", null))).isTrue()
+        assertThat(WirelessMirror.isCastSink(MirrorDisplay(false, "Nest Hub", null))).isTrue()
+    }
+
+    @Test
     fun `a panel plus a cast display is mirroring`() {
         assertThat(
             WirelessMirror.isActive(

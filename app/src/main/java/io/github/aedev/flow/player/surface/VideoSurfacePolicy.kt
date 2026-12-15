@@ -9,9 +9,9 @@ object VideoSurfacePolicy {
      * SurfaceView there. The TV interface never enters PiP, and a TextureView makes every video
      * frame redraw the whole window: on a TV chip that drops frames while the audio carries on (#2205).
      *
-     * [wirelessMirror] is the only reason a TV leaves SurfaceView: a mirrored framebuffer often
-     * skips the SurfaceView overlay and the TV shows a black picture. It stays false unless a
-     * wireless display is actually attached, so a box that is only on HDMI keeps this path.
+     * [wirelessMirror] is the only reason a TV leaves SurfaceView. A mirrored framebuffer and a
+     * Samsung DeX window both skip the SurfaceView overlay and show a black picture. Callers set
+     * it only for those cases, so a box that is only on HDMI keeps this path.
      */
     fun usesSurfaceView(
         sdkInt: Int,

@@ -83,13 +83,14 @@ fun VideoPlayerSurface(
     sphericalZoom: () -> Float = { 1f },
     sphericalDragSpeed: Float = 1f,
     tvInterface: Boolean = false,
+    reclaimSurface: Boolean = false,
     frameSource: VideoFrameSource? = null,
 ) {
     val ambientActive = ambientMode && resizeMode == 0 && !spherical
     val localAmbientFrames = remember { AmbientFrameHolder() }
     val frames = ambientFrames ?: localAmbientFrames
     val context = LocalContext.current
-    val wirelessMirror = rememberWirelessMirror()
+    val wirelessMirror = rememberTextureViewRequired()
     val density = LocalDensity.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var surfaceRestoreTrigger by remember { mutableIntStateOf(0) }
@@ -130,6 +131,30 @@ fun VideoPlayerSurface(
         }
 
     val sphericalView = playerView.videoSurfaceView as? SphericalGLSurfaceView
+
+    if (wirelessMirror && sphericalView == null) {
+        DisposableEffect(playerView) {
+            val presenter = MirrorFramePresenter(playerView)
+            presenter.start()
+            onDispose { presenter.stop() }
+        }
+    }
+
+    if (reclaimSurface) {
+        // The phone player and this display share one ExoPlayer. The player's view detaches
+        // after this one attaches and clears the surface, which leaves karaoke black while
+        // the soundtrack continues. Rebinding after that detach puts the picture back here.
+        DisposableEffect(playerView) {
+            val rebind =
+                Runnable {
+                    val player = EnhancedPlayerManager.getInstance().getPlayer() ?: return@Runnable
+                    playerView.player = null
+                    playerView.player = player
+                }
+            playerView.post(rebind)
+            onDispose { playerView.removeCallbacks(rebind) }
+        }
+    }
 
     DisposableEffect(playerView, frameSource) {
         val surface = playerView.videoSurfaceView?.takeUnless { it is SphericalGLSurfaceView }
@@ -294,6 +319,14 @@ fun VideoPlayerSurface(
                         }
                         newPlayer?.addListener(videoSizeListener)
                         view.player = newPlayer
+                        if (reclaimSurface && newPlayer != null) {
+                            val target = newPlayer
+                            view.post {
+                                if (!view.isAttachedToWindow) return@post
+                                view.player = null
+                                view.player = target
+                            }
+                        }
                         attachedVideoId = video.id
                         reportAspectRatio(
                             if (isVideoSwitch && !alreadyRenderingThisVideo) {

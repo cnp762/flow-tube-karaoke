@@ -24,7 +24,8 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import io.github.aedev.flow.ui.components.shared.clipToCornerRadius
 import io.github.aedev.flow.ui.components.shared.flowPlayerViewLayout
-import io.github.aedev.flow.ui.components.videoplayer.rememberWirelessMirror
+import io.github.aedev.flow.ui.components.videoplayer.MirrorFramePresenter
+import io.github.aedev.flow.ui.components.videoplayer.rememberTextureViewRequired
 
 /**
  * The music video in the artwork box. It draws under the artwork, which steps aside once
@@ -40,7 +41,7 @@ internal fun PlayerVideo(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val wirelessMirror = rememberWirelessMirror()
+    val wirelessMirror = rememberTextureViewRequired()
     val radiusPx = with(LocalDensity.current) { cornerRadius.toPx() }
     val reportShowing by rememberUpdatedState(onShowingChange)
     val view =
@@ -54,6 +55,14 @@ internal fun PlayerVideo(
                 subtitleView?.visibility = View.GONE
             }
         }
+
+    if (wirelessMirror) {
+        DisposableEffect(view) {
+            val presenter = MirrorFramePresenter(view)
+            presenter.start()
+            onDispose { presenter.stop() }
+        }
+    }
 
     DisposableEffect(player, view) {
         val listener =

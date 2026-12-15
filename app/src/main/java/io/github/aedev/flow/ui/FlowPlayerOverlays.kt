@@ -239,6 +239,7 @@ internal fun FlowPlayerOverlays(
     bottomInsets: FlowBottomInsets,
     openOrigins: MediaOpenOrigins,
     snackbarHostState: androidx.compose.material3.SnackbarHostState,
+    karaokeActive: Boolean = false,
 ) {
     val density = LocalDensity.current
     val playerUiState by playerUiStateResult
@@ -278,7 +279,7 @@ internal fun FlowPlayerOverlays(
     ) {
         VideoPlayerHost(
             video = activeVideo,
-            isVisible = playerVisible && !isShortsPlayerRoute,
+            isVisible = playerVisible && !isShortsPlayerRoute && !karaokeActive,
             playerSheetState = playerSheetState,
             bottomPadding = bottomPadding.coerceAtLeast(0.dp),
             startInset = startInset,
